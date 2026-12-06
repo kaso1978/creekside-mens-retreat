@@ -54,6 +54,7 @@ const ST={registered:'Registered',confirmed:'Confirmed',waitlist:'Waitlist',canc
 const token=(location.hash.slice(1)||RForm.remembered()||'').trim();
 const okToken=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token);
 const f=RForm.mount($('formHost'),{submitLabel:'Save changes'});
+f.querySelector('#go').classList.add('orange');
 const err=f.querySelector('#err'),go=f.querySelector('#go');
 const msg=document.createElement('p');msg.className='msg';msg.hidden=true;go.parentNode.after(msg);
 let cur=null;
@@ -63,6 +64,7 @@ function paint(){
   $('st').textContent=ST[cur.status]||cur.status;$('st').className='pill '+cur.status;
   const c=cur.status==='cancelled';$('cnote').hidden=!c;
   $('cancel').textContent=c?"I can come after all":"I can no longer come";
+  $('cancel').className=c?'alt':'textdanger';
   $('cancel').dataset.sure='';
 }
 async function load(){

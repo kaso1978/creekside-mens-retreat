@@ -80,3 +80,10 @@ button:disabled{opacity:.6;cursor:wait}
 .empty-state{text-align:center;color:var(--muted);padding:30px 8px}
 .msg{color:var(--pine2);font-weight:600;margin:12px 0 0}
 .cancelbox{border-top:1px solid var(--line);padding-top:18px}
+
+button.orange{background:#f07f22;color:#241005}
+button.orange:hover{background:#ff8f33}
+button.textdanger{background:transparent;color:#c0281c;border:0;padding:12px 4px;text-decoration:underline;text-underline-offset:3px}
+button.textdanger:hover{background:transparent;color:#9e1f15}
+:root[data-theme=dark] button.textdanger{color:#ff7b6e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.textdanger{color:#ff7b6e}}
