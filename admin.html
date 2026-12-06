@@ -32,6 +32,20 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .small{font-size:14px;color:var(--muted)}
 .msg{color:var(--pine2);font-weight:600}
 @media(max-width:600px){.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}}
+.acc{display:none}
+.acc details{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--card)}
+.acc summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;min-height:56px;cursor:pointer;list-style:none}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'';flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px}
+.acc details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.acc .an{display:flex;flex-direction:column;flex:1;min-width:0}
+.acc .an b{font-size:17px;overflow-wrap:anywhere}
+.acc details[open] summary{border-bottom:1px solid var(--line)}
+.ab{padding:14px}.ab .kv{grid-template-columns:minmax(0,1fr);gap:2px}.ab .kv dt{margin-top:8px;font-size:13px}
+.ab .manage{width:100%}
+.kv a{color:inherit}
+@media(max-width:720px){.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:8px 10px}.stat b{font-size:26px}.stat span{font-size:13px}.tools select{flex:1 1 100%}#tblWrap{display:none}.acc{display:block}.top .tools button{flex:1 1 auto}}
+
 </style>
 </head><body>
 <header class="hero"><div class="in">
@@ -74,7 +88,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div class="stats" id="stats"></div>
 <div class="tools"><input id="q" type="search" placeholder="Search by name, email or phone" aria-label="Search">
 <select id="sf" aria-label="Filter by status"><option value="">All (not cancelled)</option><option value="registered">Registered</option><option value="confirmed">Confirmed</option><option value="waitlist">Waitlist</option><option value="cancelled">Cancelled</option><option value="any">Everything</option></select></div>
-<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Weekend</th><th>Dietary</th><th>Status</th><th>Signed up</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="scroll" id="tblWrap"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Weekend</th><th>Dietary</th><th>Status</th><th>Signed up</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="acc" id="acc"></div>
 <p class="small" id="who"></p>
 </div>
 </main>
@@ -107,9 +122,9 @@ async function enter(){
   await load();
 }
 async function load(){
-  $('tb').innerHTML='<tr><td colspan="6" class="empty">Loading…</td></tr>';
+  $('tb').innerHTML='<tr><td colspan="6" class="empty">Loading…</td></tr>';$('acc').innerHTML='<p class="empty">Loading…</p>';
   const {data,error}=await sb.from('retreat_registrations').select('*').order('created_at',{ascending:false});
-  if(error){$('tb').innerHTML='<tr><td colspan="6" class="empty">Could not load registrations. Try refreshing the page.</td></tr>';return}
+  if(error){$('tb').innerHTML='<tr><td colspan="6" class="empty">Could not load registrations. Try refreshing the page.</td></tr>';$('acc').innerHTML='<p class="empty">Could not load registrations. Try refreshing the page.</p>';return}
   rows=data;render();
 }
 function render(){
@@ -120,11 +135,18 @@ function render(){
   const list=rows.filter(r=>(f==='any'||(f?r.status===f:r.status!=='cancelled'))&&(!q||[r.first_name+' '+r.last_name,r.email,r.phone].join(' ').toLowerCase().includes(q)));
   $('tb').innerHTML=list.length?list.map(r=>`<tr data-id="${esc(r.id)}"><td><b>${esc(r.first_name)} ${esc(r.last_name)}</b>${r.first_time?' <span class="small">(first time)</span>':''}<br><span class="small">${esc(r.email)}</span></td><td style="white-space:nowrap">${esc(r.phone)}</td><td>${r.attendance==='full'?'Full weekend':'Part: '+esc(r.attendance_note)}</td><td>${esc(r.dietary||'')}</td><td><span class="pill ${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></td><td style="white-space:nowrap">${fmt(r.created_at)}</td></tr>`).join('')
     :`<tr><td colspan="6" class="empty">${rows.length?'No registrations match.':'No registrations yet. They\'ll show up here as people sign up.'}</td></tr>`;
+  const openIds=new Set([...document.querySelectorAll('#acc details[open]')].map(d=>d.dataset.id));
+  $('acc').innerHTML=list.length?list.map(r=>`<details data-id="${esc(r.id)}"${openIds.has(r.id)?' open':''}><summary><span class="an"><b>${esc(r.first_name)} ${esc(r.last_name)}</b><span class="small">${r.attendance==='full'?'Full weekend':'Part of weekend'}${r.dietary?' · Dietary needs':''}${r.first_time?' · First time':''}</span></span><span class="pill ${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></summary><div class="ab">${kvHTML(r)}<button class="alt manage" type="button">Change status, notes or delete</button></div></details>`).join('')
+    :`<p class="empty">${rows.length?'No registrations match.':'No registrations yet. They\'ll show up here as people sign up.'}</p>`;
+}
+function kvHTML(r){
+  const tel=v=>v?`<a href="tel:${esc(String(v).replace(/[^\d+]/g,''))}">${esc(v)}</a>`:'—';
+  const kv=[['Email',r.email?`<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>`:'—'],['Phone',tel(r.phone)],['Weekend',esc(r.attendance==='full'?'Full weekend':'Part: '+r.attendance_note)],['First retreat?',r.first_time?'Yes':'No'],['Room with',esc(r.roommate||'—')],['Dietary',esc(r.dietary||'—')],['Medical',esc(r.medical||'—')],['Emergency contact',esc([r.emergency_name,r.emergency_relation&&'('+r.emergency_relation+')'].filter(Boolean).join(' ')||'—')+(r.emergency_phone?'<br>'+tel(r.emergency_phone):'')],['Comments',esc(r.comments||'—')],['Organizer notes',esc(r.admin_notes||'—')],['Signed up',esc(new Date(r.created_at).toLocaleString())]];
+  return `<dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 }
 function open(id){
   const r=rows.find(x=>x.id===id);if(!r)return;
-  const kv=[['Email',r.email],['Phone',r.phone],['Weekend',r.attendance==='full'?'Full weekend':'Part: '+r.attendance_note],['First retreat?',r.first_time?'Yes':'No'],['Room with',r.roommate],['Dietary',r.dietary],['Medical',r.medical],['Emergency contact',[r.emergency_name,r.emergency_relation&&'('+r.emergency_relation+')',r.emergency_phone].filter(Boolean).join(' ')],['Comments',r.comments],['Signed up',new Date(r.created_at).toLocaleString()]];
-  $('dlBody').innerHTML=`<h3>${esc(r.first_name)} ${esc(r.last_name)}</h3><dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||'—')}</dd>`).join('')}</dl>
+  $('dlBody').innerHTML=`<h3>${esc(r.first_name)} ${esc(r.last_name)}</h3>${kvHTML(r)}
   <label for="ds">Status</label><select id="ds">${Object.entries(ST).map(([k,l])=>`<option value="${k}"${k===r.status?' selected':''}>${l}</option>`).join('')}</select>
   <div style="height:12px"></div><label for="dn">Organizer notes <span class="hint">(only you and Paul see these)</span></label><textarea id="dn" maxlength="1000">${esc(r.admin_notes||'')}</textarea>
   <p class="err" id="derr" hidden></p>
@@ -143,6 +165,7 @@ function open(id){
   };
   $('dlg').showModal();
 }
+$('acc').addEventListener('click',e=>{const b=e.target.closest('.manage');if(b)open(b.closest('details').dataset.id)});
 $('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)open(tr.dataset.id)});
 $('q').addEventListener('input',render);$('sf').addEventListener('change',render);
 $('lf').addEventListener('submit',async e=>{
