@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Retreat Organizers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap.wide{max-width:1180px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.top h2{font-size:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--field)}
+.stat b{display:block;font:600 32px Cinzel,Georgia,serif;color:var(--pine2)}
+.stat span{color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input{flex:1 1 220px}.tools select{flex:0 1 180px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--field)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap;background:var(--line)}
+.pill.confirmed{background:#cfead9;color:#1b5236}.pill.waitlist{background:#fde6cf;color:#7a3b0b}.pill.cancelled{background:#eed3d3;color:#7a1f1f;text-decoration:line-through}
+.empty{text-align:center;color:var(--muted);padding:36px 8px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dl{padding:22px}.dl h3{font-size:26px;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:11em minmax(0,1fr);gap:6px 12px;margin:0 0 16px;font-size:15px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.danger{background:#b83227;color:#fff}
+.small{font-size:14px;color:var(--muted)}
+.msg{color:var(--pine2);font-weight:600}
+@media(max-width:600px){.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}}
+</style>
+</head><body>
+<header class="hero"><div class="in">
+<h1>Organizers</h1>
+<p>Creekside Men's Retreat · February 26 – 28, 2027</p>
+</div>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><polygon id="t" points="0,-70 20,-26 11,-26 28,8 -28,8 -11,-26 -20,-26"/>
+<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#ffc766" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+<circle cx="820" cy="120" r="130" fill="url(#sun)"/><circle cx="820" cy="120" r="22" fill="#fff6d8"/>
+<path d="M0 150 L140 110 L260 135 L400 80 L520 125 L640 95 L780 140 L900 90 L1040 130 L1200 100 V260 H0Z" fill="#6b4a5e" opacity=".75"/>
+<path d="M0 185 L180 140 L320 170 L470 125 L600 165 L760 135 L930 172 L1080 138 L1200 160 V260 H0Z" fill="#3e2c3a"/>
+<g fill="#221a22">
+<rect x="1006" y="96" width="7" height="80"/><rect x="988" y="112" width="43" height="7"/>
+<use href="#t" transform="translate(50 212) scale(1.1)"/><use href="#t" transform="translate(110 222) scale(1.4)"/><use href="#t" transform="translate(180 216)"/>
+<use href="#t" transform="translate(300 224) scale(1.2)"/><use href="#t" transform="translate(360 218) scale(.8)"/><use href="#t" transform="translate(470 226) scale(1.1)"/>
+<use href="#t" transform="translate(700 222) scale(1.2)"/><use href="#t" transform="translate(770 216) scale(.9)"/><use href="#t" transform="translate(900 226) scale(1.4)"/>
+<use href="#t" transform="translate(1100 220) scale(1.2)"/><use href="#t" transform="translate(1160 226) scale(1.5)"/>
+<path d="M0 200 Q300 190 600 205 T1200 198 V260 H0Z"/></g>
+<path d="M0 240 Q300 226 600 238 T1200 234 V260 H0Z" fill="var(--bg)"/>
+</svg>
+
+</header>
+<main class="wrap" id="main">
+<div class="card" id="login">
+<form id="lf" novalidate style="max-width:420px">
+<h2 style="font-size:28px;margin-bottom:16px">Sign in</h2>
+<label for="le">Email</label><input id="le" type="email" autocomplete="username" required>
+<div style="height:12px"></div>
+<label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required>
+<div style="height:16px"></div>
+<button type="submit" id="lb">Sign in</button>
+<p class="err" id="lerr" role="alert" hidden></p>
+</form>
+</div>
+
+<div class="card" id="app" hidden>
+<div class="top"><h2>Registrations</h2>
+<div class="tools" style="margin:0"><button class="alt" id="csv">Download spreadsheet</button><button class="alt" id="pwBtn">Change password</button><button class="alt" id="out">Sign out</button></div></div>
+<div class="stats" id="stats"></div>
+<div class="tools"><input id="q" type="search" placeholder="Search by name, email or phone" aria-label="Search">
+<select id="sf" aria-label="Filter by status"><option value="">All (not cancelled)</option><option value="registered">Registered</option><option value="confirmed">Confirmed</option><option value="waitlist">Waitlist</option><option value="cancelled">Cancelled</option><option value="any">Everything</option></select></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Phone</th><th>Weekend</th><th>Dietary</th><th>Status</th><th>Signed up</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="small" id="who"></p>
+</div>
+</main>
+
+<dialog id="dlg"><div class="dl" id="dlBody"></div></dialog>
+<dialog id="pwd"><form class="dl" id="pf" novalidate><h3>Change your password</h3>
+<label for="np">New password (at least 8 characters)</label><input id="np" type="password" autocomplete="new-password" minlength="8">
+<p class="err" id="perr" hidden></p><p class="msg" id="pmsg" hidden></p>
+<div class="row"><button type="button" class="alt" id="pc">Close</button><button type="submit">Save password</button></div></form></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={registered:'Registered',confirmed:'Confirmed',waitlist:'Waitlist',cancelled:'Cancelled'};
+let rows=[],me=null;
+const fmt=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(session){me=session.user;await enter()}else{$('login').hidden=false;$('app').hidden=true}
+}
+async function enter(){
+  const {data:ok,error}=await sb.rpc('retreat_is_admin');
+  if(error||!ok){await sb.auth.signOut();$('lerr').textContent='This account is not set up as a retreat organizer.';$('lerr').hidden=false;$('login').hidden=false;$('app').hidden=true;return}
+  $('login').hidden=true;$('app').hidden=false;$('main').classList.add('wide');
+  $('who').textContent='Signed in as '+me.email;
+  await load();
+}
+async function load(){
+  $('tb').innerHTML='<tr><td colspan="6" class="empty">Loading…</td></tr>';
+  const {data,error}=await sb.from('retreat_registrations').select('*').order('created_at',{ascending:false});
+  if(error){$('tb').innerHTML='<tr><td colspan="6" class="empty">Could not load registrations. Try refreshing the page.</td></tr>';return}
+  rows=data;render();
+}
+function render(){
+  const live=rows.filter(r=>r.status!=='cancelled');
+  const st=[[live.length,'Coming'],[live.filter(r=>r.status==='confirmed').length,'Confirmed'],[live.filter(r=>r.attendance==='partial').length,'Part of weekend'],[live.filter(r=>r.first_time).length,'First-timers'],[live.filter(r=>r.dietary).length,'Dietary needs'],[rows.length-live.length,'Cancelled']];
+  $('stats').innerHTML=st.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  const q=$('q').value.trim().toLowerCase(),f=$('sf').value;
+  const list=rows.filter(r=>(f==='any'||(f?r.status===f:r.status!=='cancelled'))&&(!q||[r.first_name+' '+r.last_name,r.email,r.phone].join(' ').toLowerCase().includes(q)));
+  $('tb').innerHTML=list.length?list.map(r=>`<tr data-id="${esc(r.id)}"><td><b>${esc(r.first_name)} ${esc(r.last_name)}</b>${r.first_time?' <span class="small">(first time)</span>':''}<br><span class="small">${esc(r.email)}</span></td><td style="white-space:nowrap">${esc(r.phone)}</td><td>${r.attendance==='full'?'Full weekend':'Part: '+esc(r.attendance_note)}</td><td>${esc(r.dietary||'')}</td><td><span class="pill ${esc(r.status)}">${esc(ST[r.status]||r.status)}</span></td><td style="white-space:nowrap">${fmt(r.created_at)}</td></tr>`).join('')
+    :`<tr><td colspan="6" class="empty">${rows.length?'No registrations match.':'No registrations yet. They\'ll show up here as people sign up.'}</td></tr>`;
+}
+function open(id){
+  const r=rows.find(x=>x.id===id);if(!r)return;
+  const kv=[['Email',r.email],['Phone',r.phone],['Weekend',r.attendance==='full'?'Full weekend':'Part: '+r.attendance_note],['First retreat?',r.first_time?'Yes':'No'],['Room with',r.roommate],['Dietary',r.dietary],['Medical',r.medical],['Emergency contact',[r.emergency_name,r.emergency_relation&&'('+r.emergency_relation+')',r.emergency_phone].filter(Boolean).join(' ')],['Comments',r.comments],['Signed up',new Date(r.created_at).toLocaleString()]];
+  $('dlBody').innerHTML=`<h3>${esc(r.first_name)} ${esc(r.last_name)}</h3><dl class="kv">${kv.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v||'—')}</dd>`).join('')}</dl>
+  <label for="ds">Status</label><select id="ds">${Object.entries(ST).map(([k,l])=>`<option value="${k}"${k===r.status?' selected':''}>${l}</option>`).join('')}</select>
+  <div style="height:12px"></div><label for="dn">Organizer notes <span class="hint">(only you and Paul see these)</span></label><textarea id="dn" maxlength="1000">${esc(r.admin_notes||'')}</textarea>
+  <p class="err" id="derr" hidden></p>
+  <div class="row"><button class="danger" id="ddel">Delete</button><span style="display:flex;gap:10px"><button class="alt" id="dclose">Close</button><button id="dsave">Save</button></span></div>`;
+  $('dclose').onclick=()=>$('dlg').close();
+  $('dsave').onclick=async()=>{
+    const {error}=await sb.from('retreat_registrations').update({status:$('ds').value,admin_notes:$('dn').value.trim()||null}).eq('id',id);
+    if(error){$('derr').textContent='Could not save. Please try again.';$('derr').hidden=false;return}
+    Object.assign(r,{status:$('ds').value,admin_notes:$('dn').value.trim()||null});$('dlg').close();render();
+  };
+  $('ddel').onclick=async e=>{
+    if(e.target.dataset.sure!=='1'){e.target.dataset.sure='1';e.target.textContent='Tap again to delete for good';return}
+    const {error}=await sb.from('retreat_registrations').delete().eq('id',id);
+    if(error){$('derr').textContent='Could not delete. Please try again.';$('derr').hidden=false;return}
+    rows=rows.filter(x=>x.id!==id);$('dlg').close();render();
+  };
+  $('dlg').showModal();
+}
+$('tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)open(tr.dataset.id)});
+$('q').addEventListener('input',render);$('sf').addEventListener('change',render);
+$('lf').addEventListener('submit',async e=>{
+  e.preventDefault();$('lerr').hidden=true;$('lb').disabled=true;
+  const {data,error}=await sb.auth.signInWithPassword({email:$('le').value.trim(),password:$('lp').value});
+  $('lb').disabled=false;
+  if(error){$('lerr').textContent='That email and password didn\'t match. Please try again.';$('lerr').hidden=false;return}
+  me=data.user;await enter();
+});
+$('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('pwBtn').onclick=()=>{$('perr').hidden=$('pmsg').hidden=true;$('np').value='';$('pwd').showModal()};
+$('pc').onclick=()=>$('pwd').close();
+$('pf').addEventListener('submit',async e=>{
+  e.preventDefault();$('perr').hidden=$('pmsg').hidden=true;
+  const p=$('np').value;if(p.length<8){$('perr').textContent='Please use at least 8 characters.';$('perr').hidden=false;return}
+  const {error}=await sb.auth.updateUser({password:p});
+  if(error){$('perr').textContent=error.message;$('perr').hidden=false;return}
+  $('pmsg').textContent='Saved. Use this password next time you sign in.';$('pmsg').hidden=false;
+});
+$('csv').onclick=()=>{
+  const cols=[['first_name','First name'],['last_name','Last name'],['email','Email'],['phone','Phone'],['status','Status'],['attendance','Weekend'],['attendance_note','Arrive/leave'],['first_time','First time'],['roommate','Room with'],['dietary','Dietary'],['medical','Medical'],['emergency_name','Emergency contact'],['emergency_relation','Relationship'],['emergency_phone','Emergency phone'],['comments','Comments'],['admin_notes','Organizer notes'],['created_at','Signed up']];
+  const cell=v=>{v=v===true?'Yes':v===false?'No':String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+  const csv=[cols.map(c=>cell(c[1])).join(','),...rows.map(r=>cols.map(c=>cell(r[c[0]])).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='retreat-registrations.csv';a.click();
+};
+boot();
+}
+</script>
+</body></html>

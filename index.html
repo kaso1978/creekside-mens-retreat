@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Men's Retreat Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="hero"><div class="in">
+<h1>Men's Retreat</h1>
+<div class="year">2027</div>
+<div class="tag">Brothers &nbsp;•&nbsp; Prayer &nbsp;•&nbsp; Purpose</div>
+<p>Creekside Church's yearly weekend away for fellowship, food and time with God. Sign up below and we'll be in touch with the details.</p>
+<div class="when"><span><b>When</b> February 26 – 28, 2027</span><span><b>From</b> Friday supper to Sunday breakfast</span></div>
+</div>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><polygon id="t" points="0,-70 20,-26 11,-26 28,8 -28,8 -11,-26 -20,-26"/>
+<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#ffc766" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+<circle cx="820" cy="120" r="130" fill="url(#sun)"/><circle cx="820" cy="120" r="22" fill="#fff6d8"/>
+<path d="M0 150 L140 110 L260 135 L400 80 L520 125 L640 95 L780 140 L900 90 L1040 130 L1200 100 V260 H0Z" fill="#6b4a5e" opacity=".75"/>
+<path d="M0 185 L180 140 L320 170 L470 125 L600 165 L760 135 L930 172 L1080 138 L1200 160 V260 H0Z" fill="#3e2c3a"/>
+<g fill="#221a22">
+<rect x="1006" y="96" width="7" height="80"/><rect x="988" y="112" width="43" height="7"/>
+<use href="#t" transform="translate(50 212) scale(1.1)"/><use href="#t" transform="translate(110 222) scale(1.4)"/><use href="#t" transform="translate(180 216)"/>
+<use href="#t" transform="translate(300 224) scale(1.2)"/><use href="#t" transform="translate(360 218) scale(.8)"/><use href="#t" transform="translate(470 226) scale(1.1)"/>
+<use href="#t" transform="translate(700 222) scale(1.2)"/><use href="#t" transform="translate(770 216) scale(.9)"/><use href="#t" transform="translate(900 226) scale(1.4)"/>
+<use href="#t" transform="translate(1100 220) scale(1.2)"/><use href="#t" transform="translate(1160 226) scale(1.5)"/>
+<path d="M0 200 Q300 190 600 205 T1200 198 V260 H0Z"/></g>
+<path d="M0 240 Q300 226 600 238 T1200 234 V260 H0Z" fill="var(--bg)"/>
+</svg>
+
+</header>
+<main class="wrap"><div class="card" id="card">
+<form id="f" novalidate>
+<fieldset><legend>About you</legend><div class="grid">
+<div><label for="first_name">First name <span class="req">*</span></label><input id="first_name" name="first_name" autocomplete="given-name" required maxlength="80"></div>
+<div><label for="last_name">Last name <span class="req">*</span></label><input id="last_name" name="last_name" autocomplete="family-name" required maxlength="80"></div>
+<div><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+<div><label for="phone">Phone <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
+<div class="full"><label>Is this your first Creekside men's retreat?</label>
+<div class="choice"><label><input type="radio" name="first_time" value="yes"> Yes, first time</label><label><input type="radio" name="first_time" value="no" checked> No, I've been before</label></div></div>
+</div></fieldset>
+
+<fieldset><legend>Your weekend</legend><div class="grid">
+<div class="full"><label>Will you be there the whole weekend?</label>
+<div class="choice"><label><input type="radio" name="attendance" value="full" checked> Yes, Friday supper to Sunday breakfast</label><label><input type="radio" name="attendance" value="partial"> Only part of it</label></div></div>
+<div class="full" id="partialBox" hidden><label for="attendance_note">When will you arrive and leave? <span class="req">*</span></label><input id="attendance_note" name="attendance_note" maxlength="300" placeholder="For example: arriving Saturday morning, leaving after Saturday supper"></div>
+<div class="full"><label for="roommate">Anyone you'd like to room with? <span class="hint">(optional)</span></label><input id="roommate" name="roommate" maxlength="120"></div>
+</div></fieldset>
+
+<fieldset><legend>Food and health</legend><div class="grid">
+<div class="full"><label for="dietary">Dietary needs or food allergies <span class="hint">(leave blank if none)</span></label><textarea id="dietary" name="dietary" maxlength="500"></textarea></div>
+<div class="full"><label for="medical">Medical conditions or medications we should know about <span class="hint">(optional, kept private)</span></label><textarea id="medical" name="medical" maxlength="500"></textarea></div>
+</div></fieldset>
+
+<fieldset><legend>Emergency contact</legend><div class="grid">
+<div><label for="emergency_name">Name <span class="req">*</span></label><input id="emergency_name" name="emergency_name" required maxlength="120"></div>
+<div><label for="emergency_phone">Phone <span class="req">*</span></label><input id="emergency_phone" name="emergency_phone" type="tel" required maxlength="40"></div>
+<div class="full"><label for="emergency_relation">Relationship to you <span class="hint">(e.g. wife, brother)</span></label><input id="emergency_relation" name="emergency_relation" maxlength="60"></div>
+</div></fieldset>
+
+<fieldset><legend>Anything else?</legend>
+<label for="comments">Questions or comments <span class="hint">(optional)</span></label><textarea id="comments" name="comments" maxlength="1000"></textarea>
+</fieldset>
+
+<button type="submit" id="go">Register for the retreat</button>
+<p class="err" id="err" role="alert" hidden></p>
+</form>
+</div>
+<section class="past"><h2>Past retreats</h2><div class="mags">
+<figure><img src="img/2024.jpg" alt="Men's Retreat 2024 magnet: men praying together on a mountaintop at sunset"><figcaption>2024</figcaption></figure>
+<figure><img src="img/2025.jpg" alt="Men's Retreat 2025 magnet: a man washing another's feet at sunset"><figcaption>2025</figcaption></figure>
+<figure><img src="img/2026.jpg" alt="Men's Retreat 2026 magnet: men laying hands on a brother in prayer"><figcaption>2026</figcaption></figure>
+</div></section>
+<p class="foot">Questions? Talk to Andrew or Paul at Creekside Church. · <a href="admin.html">Organizer sign-in</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
+const pb=document.getElementById('partialBox');
+f.addEventListener('change',e=>{if(e.target.name==='attendance')pb.hidden=e.target.value!=='partial'});
+const showErr=m=>{err.textContent=m;err.hidden=false};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();err.hidden=true;
+  const d=Object.fromEntries(new FormData(f));
+  for(const k in d)d[k]=typeof d[k]==='string'?d[k].trim():d[k];
+  const need=['first_name','last_name','email','phone','emergency_name','emergency_phone'];
+  if(d.attendance==='partial')need.push('attendance_note');
+  const miss=need.filter(k=>!d[k]);
+  if(miss.length){showErr('Please fill in the required fields marked with *.');document.getElementById(miss[0]).focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){showErr('That email address doesn\'t look right.');document.getElementById('email').focus();return}
+  if(d.phone.replace(/\D/g,'').length<7||d.emergency_phone.replace(/\D/g,'').length<7){showErr('Please enter full phone numbers, including area code.');return}
+  const row={first_name:d.first_name,last_name:d.last_name,email:d.email,phone:d.phone,
+    attendance:d.attendance,attendance_note:d.attendance==='partial'?d.attendance_note:null,first_time:d.first_time==='yes',
+    roommate:d.roommate||null,dietary:d.dietary||null,medical:d.medical||null,
+    emergency_name:d.emergency_name,emergency_phone:d.emergency_phone,emergency_relation:d.emergency_relation||null,comments:d.comments||null};
+  go.disabled=true;go.textContent='Sending…';
+  const {error}=await sb.from('retreat_registrations').insert(row);
+  go.disabled=false;go.textContent='Register for the retreat';
+  if(error){console.error(error);showErr('Sorry, something went wrong sending your registration. Please try again in a minute.');return}
+  const c=document.getElementById('card');c.innerHTML='<div class="done"><h2>You\'re registered!</h2><p></p><p>We\'ll be in touch closer to the retreat with directions and what to bring.</p><button class="alt" onclick="location.reload()">Register another person</button></div>';
+  c.querySelector('p').textContent='Thanks, '+row.first_name+'. See you February 26 to 28.';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+}
+</script>
+</body></html>
