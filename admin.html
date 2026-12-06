@@ -70,7 +70,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
 <div class="card" id="app" hidden>
 <div class="top"><h2>Registrations</h2>
-<div class="tools" style="margin:0"><button class="alt" id="csv">Download spreadsheet</button><button class="alt" id="pwBtn">Change password</button><button class="alt" id="out">Sign out</button></div></div>
+<div class="tools" style="margin:0"><button class="alt" id="copyLink">Copy registration link</button><button class="alt" id="csv">Download spreadsheet</button><button class="alt" id="pwBtn">Change password</button><button class="alt" id="out">Sign out</button></div></div>
 <div class="stats" id="stats"></div>
 <div class="tools"><input id="q" type="search" placeholder="Search by name, email or phone" aria-label="Search">
 <select id="sf" aria-label="Filter by status"><option value="">All (not cancelled)</option><option value="registered">Registered</option><option value="confirmed">Confirmed</option><option value="waitlist">Waitlist</option><option value="cancelled">Cancelled</option><option value="any">Everything</option></select></div>
@@ -152,6 +152,11 @@ $('lf').addEventListener('submit',async e=>{
   if(error){$('lerr').textContent='That email and password didn\'t match. Please try again.';$('lerr').hidden=false;return}
   me=data.user;await enter();
 });
+$('copyLink').onclick=async e=>{
+  const link=new URL('./',location.href).href,b=e.currentTarget;
+  try{await navigator.clipboard.writeText(link)}catch(_){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
+  b.textContent='Link copied!';setTimeout(()=>b.textContent='Copy registration link',2000);
+};
 $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 $('pwBtn').onclick=()=>{$('perr').hidden=$('pmsg').hidden=true;$('np').value='';$('pwd').showModal()};
 $('pc').onclick=()=>$('pwd').close();
