@@ -77,7 +77,7 @@ f.addEventListener('submit',async e=>{
   <div class="mylink"><h3>Your personal link</h3><p>Use this link any time to see or change your registration. Save it somewhere handy, like a bookmark or a note on your phone. Please don't share it, since anyone with it can edit your details.</p>
   <input id="ml" readonly aria-label="Your personal link"><div class="formbtns"><button id="cp" type="button">Copy my link</button><a class="btnlink" id="open">Open my registration</a></div></div>
   <p>We'll be in touch closer to the retreat with directions and what to bring.</p><button class="alt" id="another" type="button">Register another person</button></div>`;
-  card.querySelector('#thx').textContent='Thanks, '+row.first_name+'. See you February 26 to 28.';
+  card.querySelector('#thx').textContent='Thanks, '+(row.first_name===row.first_name.toLowerCase()||row.first_name===row.first_name.toUpperCase()?row.first_name.toLowerCase().replace(/(^|[\s'-])\S/g,m=>m.toUpperCase()):row.first_name)+'. See you February 26 to 28.';
   card.querySelector('#ml').value=link;card.querySelector('#open').href=link;
   card.querySelector('#ml').addEventListener('focus',e=>e.target.select());
   card.querySelector('#cp').onclick=e=>RForm.copy(link,e.currentTarget,'Copy my link');
