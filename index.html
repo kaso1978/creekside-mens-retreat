@@ -67,15 +67,27 @@
 </form>
 </div>
 <section class="past"><h2>Past retreats</h2><div class="mags">
-<figure><img src="img/2024.jpg" alt="Men's Retreat 2024 magnet: men praying together on a mountaintop at sunset"><figcaption>2024</figcaption></figure>
-<figure><img src="img/2025.jpg" alt="Men's Retreat 2025 magnet: a man washing another's feet at sunset"><figcaption>2025</figcaption></figure>
-<figure><img src="img/2026.jpg" alt="Men's Retreat 2026 magnet: men laying hands on a brother in prayer"><figcaption>2026</figcaption></figure>
-</div></section>
+<figure><img tabindex="0" role="button" data-large="img/2024-large.jpg" src="img/2024.jpg" alt="Men's Retreat 2024 magnet: men praying together on a mountaintop at sunset"><figcaption>2024</figcaption></figure>
+<figure><img tabindex="0" role="button" data-large="img/2025-large.jpg" src="img/2025.jpg" alt="Men's Retreat 2025 magnet: a man washing another's feet at sunset"><figcaption>2025</figcaption></figure>
+<figure><img tabindex="0" role="button" data-large="img/2026-large.jpg" src="img/2026.jpg" alt="Men's Retreat 2026 magnet: men laying hands on a brother in prayer"><figcaption>2026</figcaption></figure>
+</div><p class="small-hint">Tap a picture to see it larger.</p></section>
+<dialog id="lb" aria-label="Past retreat picture"><button class="lbx" id="lbClose" aria-label="Close">✕</button><img id="lbImg" alt=""><div class="lbnav"><button class="alt" id="lbPrev" aria-label="Previous picture">‹ Previous</button><button class="alt" id="lbNext" aria-label="Next picture">Next ›</button></div></dialog>
 <p class="foot">Questions? Talk to Andrew or Paul at Creekside Church. · <a href="admin.html">Organizer sign-in</a></p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
 <script>
+{
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
+const pics=[...document.querySelectorAll('.mags img')];let cur=0;
+const show=i=>{cur=(i+pics.length)%pics.length;lbImg.src=pics[cur].dataset.large;lbImg.alt=pics[cur].alt};
+pics.forEach((p,i)=>{p.addEventListener('click',()=>{show(i);lb.showModal()});p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);lb.showModal()}})});
+document.getElementById('lbClose').onclick=()=>lb.close();
+document.getElementById('lbPrev').onclick=()=>show(cur-1);
+document.getElementById('lbNext').onclick=()=>show(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+}
 {
 const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
 const pb=document.getElementById('partialBox');
