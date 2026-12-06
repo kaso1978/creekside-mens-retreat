@@ -62,3 +62,5 @@ button:disabled{opacity:.6;cursor:wait}
 .lbx{position:absolute;top:-6px;right:-2px;width:44px;height:44px;padding:0;border-radius:50%;font-size:20px;background:#fff6e4;color:#2a1d1a;z-index:1}
 .lbnav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
 .lbnav button{color:#fff6e4;border-color:rgba(255,246,228,.5)}
+.adminlink{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
+.adminlink:hover{border-color:var(--pine2)}
