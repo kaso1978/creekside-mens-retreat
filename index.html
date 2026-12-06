@@ -29,42 +29,8 @@
 </svg>
 
 </header>
-<main class="wrap"><div class="card" id="card">
-<form id="f" novalidate>
-<fieldset><legend>About you</legend><div class="grid">
-<div><label for="first_name">First name <span class="req">*</span></label><input id="first_name" name="first_name" autocomplete="given-name" required maxlength="80"></div>
-<div><label for="last_name">Last name <span class="req">*</span></label><input id="last_name" name="last_name" autocomplete="family-name" required maxlength="80"></div>
-<div><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
-<div><label for="phone">Phone <span class="req">*</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="40"></div>
-<div class="full"><label>Is this your first Creekside men's retreat?</label>
-<div class="choice"><label><input type="radio" name="first_time" value="yes"> Yes, first time</label><label><input type="radio" name="first_time" value="no" checked> No, I've been before</label></div></div>
-</div></fieldset>
-
-<fieldset><legend>Your weekend</legend><div class="grid">
-<div class="full"><label>Will you be there the whole weekend?</label>
-<div class="choice"><label><input type="radio" name="attendance" value="full" checked> Yes, Friday supper to Sunday breakfast</label><label><input type="radio" name="attendance" value="partial"> Only part of it</label></div></div>
-<div class="full" id="partialBox" hidden><label for="attendance_note">When will you arrive and leave? <span class="req">*</span></label><input id="attendance_note" name="attendance_note" maxlength="300" placeholder="For example: arriving Saturday morning, leaving after Saturday supper"></div>
-<div class="full"><label for="roommate">Anyone you'd like to room with? <span class="hint">(optional)</span></label><input id="roommate" name="roommate" maxlength="120"></div>
-</div></fieldset>
-
-<fieldset><legend>Food and health</legend><div class="grid">
-<div class="full"><label for="dietary">Dietary needs or food allergies <span class="hint">(leave blank if none)</span></label><textarea id="dietary" name="dietary" maxlength="500"></textarea></div>
-<div class="full"><label for="medical">Medical conditions or medications we should know about <span class="hint">(optional, kept private)</span></label><textarea id="medical" name="medical" maxlength="500"></textarea></div>
-</div></fieldset>
-
-<fieldset><legend>Emergency contact</legend><div class="grid">
-<div><label for="emergency_name">Name <span class="req">*</span></label><input id="emergency_name" name="emergency_name" required maxlength="120"></div>
-<div><label for="emergency_phone">Phone <span class="req">*</span></label><input id="emergency_phone" name="emergency_phone" type="tel" required maxlength="40"></div>
-<div class="full"><label for="emergency_relation">Relationship to you <span class="hint">(e.g. wife, brother)</span></label><input id="emergency_relation" name="emergency_relation" maxlength="60"></div>
-</div></fieldset>
-
-<fieldset><legend>Anything else?</legend>
-<label for="comments">Questions or comments <span class="hint">(optional)</span></label><textarea id="comments" name="comments" maxlength="1000"></textarea>
-</fieldset>
-
-<button type="submit" id="go">Register for the retreat</button>
-<p class="err" id="err" role="alert" hidden></p>
-</form>
+<main class="wrap"><div class="back" id="back" hidden><span>You've already registered on this device.</span><a href="my.html" id="backLink">View or edit my registration</a></div><div class="card" id="card">
+<div id="formHost"></div>
 </div>
 <section class="past"><h2>Past retreats</h2><div class="mags">
 <figure><img tabindex="0" role="button" data-large="img/2024-large.jpg" src="img/2024.jpg" alt="Men's Retreat 2024 magnet: men praying together on a mountaintop at sunset"><figcaption>2024</figcaption></figure>
@@ -77,6 +43,7 @@
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
+<script src="form.js"></script>
 <script>
 {
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');
@@ -90,30 +57,31 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
 }
 {
-const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go');
-const pb=document.getElementById('partialBox');
-f.addEventListener('change',e=>{if(e.target.name==='attendance')pb.hidden=e.target.value!=='partial'});
-const showErr=m=>{err.textContent=m;err.hidden=false};
+const f=RForm.mount(document.getElementById('formHost'));
+const err=f.querySelector('#err'),go=f.querySelector('#go');
+const prev=RForm.remembered();
+if(prev){const bk=document.getElementById('back');bk.hidden=false;document.getElementById('backLink').href=RForm.myLink(prev)}
+const showErr=(m,field)=>{err.textContent=m;err.hidden=false;if(field)f.elements[field].focus()};
 f.addEventListener('submit',async e=>{
   e.preventDefault();err.hidden=true;
-  const d=Object.fromEntries(new FormData(f));
-  for(const k in d)d[k]=typeof d[k]==='string'?d[k].trim():d[k];
-  const need=['first_name','last_name','email','phone','emergency_name','emergency_phone'];
-  if(d.attendance==='partial')need.push('attendance_note');
-  const miss=need.filter(k=>!d[k]);
-  if(miss.length){showErr('Please fill in the required fields marked with *.');document.getElementById(miss[0]).focus();return}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){showErr('That email address doesn\'t look right.');document.getElementById('email').focus();return}
-  if(d.phone.replace(/\D/g,'').length<7||d.emergency_phone.replace(/\D/g,'').length<7){showErr('Please enter full phone numbers, including area code.');return}
-  const row={first_name:d.first_name,last_name:d.last_name,email:d.email,phone:d.phone,
-    attendance:d.attendance,attendance_note:d.attendance==='partial'?d.attendance_note:null,first_time:d.first_time==='yes',
-    roommate:d.roommate||null,dietary:d.dietary||null,medical:d.medical||null,
-    emergency_name:d.emergency_name,emergency_phone:d.emergency_phone,emergency_relation:d.emergency_relation||null,comments:d.comments||null};
+  const c=RForm.collect(f);if(c.error)return showErr(c.error,c.field);
+  const row=c.row,token=RForm.newToken();row.edit_token=token;
   go.disabled=true;go.textContent='Sending…';
   const {error}=await sb.from('retreat_registrations').insert(row);
   go.disabled=false;go.textContent='Register for the retreat';
-  if(error){console.error(error);showErr('Sorry, something went wrong sending your registration. Please try again in a minute.');return}
-  const c=document.getElementById('card');c.innerHTML='<div class="done"><h2>You\'re registered!</h2><p></p><p>We\'ll be in touch closer to the retreat with directions and what to bring.</p><button class="alt" onclick="location.reload()">Register another person</button></div>';
-  c.querySelector('p').textContent='Thanks, '+row.first_name+'. See you February 26 to 28.';
+  if(error){console.error(error);return showErr('Sorry, something went wrong sending your registration. Please try again in a minute.')}
+  RForm.remember(token);
+  const link=RForm.myLink(token);
+  const card=document.getElementById('card');document.getElementById('back').hidden=true;
+  card.innerHTML=`<div class="done"><h2>You're registered!</h2><p id="thx"></p>
+  <div class="mylink"><h3>Your personal link</h3><p>Use this link any time to see or change your registration. Save it somewhere handy, like a bookmark or a note on your phone. Please don't share it, since anyone with it can edit your details.</p>
+  <input id="ml" readonly aria-label="Your personal link"><div class="formbtns"><button id="cp" type="button">Copy my link</button><a class="btnlink" id="open">Open my registration</a></div></div>
+  <p>We'll be in touch closer to the retreat with directions and what to bring.</p><button class="alt" id="another" type="button">Register another person</button></div>`;
+  card.querySelector('#thx').textContent='Thanks, '+row.first_name+'. See you February 26 to 28.';
+  card.querySelector('#ml').value=link;card.querySelector('#open').href=link;
+  card.querySelector('#ml').addEventListener('focus',e=>e.target.select());
+  card.querySelector('#cp').onclick=e=>RForm.copy(link,e.currentTarget,'Copy my link');
+  card.querySelector('#another').onclick=()=>location.reload();
   window.scrollTo({top:0,behavior:'smooth'});
 });
 }

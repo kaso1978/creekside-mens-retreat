@@ -64,3 +64,19 @@ button:disabled{opacity:.6;cursor:wait}
 .lbnav button{color:#fff6e4;border-color:rgba(255,246,228,.5)}
 .adminlink{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:600}
 .adminlink:hover{border-color:var(--pine2)}
+
+.formbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-weight:600;text-decoration:none}
+.mylink{text-align:left;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:16px;margin:22px 0}
+.mylink h3{font-size:20px;color:var(--pine2);margin-bottom:6px}.mylink p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.mylink input{margin-bottom:10px;font-size:14px}
+.back{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:500}
+.back a{color:var(--pine2);font-weight:700}
+.back[hidden]{display:none}
+.mytop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:18px}.mytop h2{font-size:30px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap;background:var(--line)}
+.pill.confirmed{background:#cfead9;color:#1b5236}.pill.waitlist{background:#fde6cf;color:#7a3b0b}.pill.cancelled{background:#eed3d3;color:#7a1f1f}
+.cancelled-note{background:#eed3d3;color:#7a1f1f;border-radius:8px;padding:10px 14px;font-weight:500}
+.empty-state{text-align:center;color:var(--muted);padding:30px 8px}
+.msg{color:var(--pine2);font-weight:600;margin:12px 0 0}
+.cancelbox{border-top:1px solid var(--line);padding-top:18px}

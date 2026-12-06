@@ -47,3 +47,6 @@ grant insert on public.retreat_registrations to anon, authenticated;
 grant select, update, delete on public.retreat_registrations to authenticated;
 grant select on public.retreat_admins to authenticated;
 grant execute on function public.retreat_is_admin() to anon, authenticated;
+
+-- Later additions (applied as migrations): retreat_clean trigger (proper case),
+-- edit_token column + retreat_get_mine / retreat_update_mine / retreat_set_mine_cancelled RPCs for personal links.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Retreat Registration</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header class="hero"><div class="in">
+<h1>Men's Retreat</h1>
+<div class="year">2027</div>
+<div class="tag">Brothers &nbsp;•&nbsp; Prayer &nbsp;•&nbsp; Purpose</div>
+<p>Your registration for Creekside Church's yearly men's weekend.</p>
+<div class="when"><span><b>When</b> February 26 – 28, 2027</span><span><b>From</b> Friday supper to Sunday breakfast</span></div>
+</div>
+<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><polygon id="t" points="0,-70 20,-26 11,-26 28,8 -28,8 -11,-26 -20,-26"/>
+<radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff2c4"/><stop offset=".35" stop-color="#ffc766" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient></defs>
+<circle cx="820" cy="120" r="130" fill="url(#sun)"/><circle cx="820" cy="120" r="22" fill="#fff6d8"/>
+<path d="M0 150 L140 110 L260 135 L400 80 L520 125 L640 95 L780 140 L900 90 L1040 130 L1200 100 V260 H0Z" fill="#6b4a5e" opacity=".75"/>
+<path d="M0 185 L180 140 L320 170 L470 125 L600 165 L760 135 L930 172 L1080 138 L1200 160 V260 H0Z" fill="#3e2c3a"/>
+<g fill="#221a22">
+<rect x="1006" y="96" width="7" height="80"/><rect x="988" y="112" width="43" height="7"/>
+<use href="#t" transform="translate(50 212) scale(1.1)"/><use href="#t" transform="translate(110 222) scale(1.4)"/><use href="#t" transform="translate(180 216)"/>
+<use href="#t" transform="translate(300 224) scale(1.2)"/><use href="#t" transform="translate(360 218) scale(.8)"/><use href="#t" transform="translate(470 226) scale(1.1)"/>
+<use href="#t" transform="translate(700 222) scale(1.2)"/><use href="#t" transform="translate(770 216) scale(.9)"/><use href="#t" transform="translate(900 226) scale(1.4)"/>
+<use href="#t" transform="translate(1100 220) scale(1.2)"/><use href="#t" transform="translate(1160 226) scale(1.5)"/>
+<path d="M0 200 Q300 190 600 205 T1200 198 V260 H0Z"/></g>
+<path d="M0 240 Q300 226 600 238 T1200 234 V260 H0Z" fill="var(--bg)"/>
+</svg>
+
+</header>
+<main class="wrap"><div class="card" id="card">
+<div id="state" class="empty-state">Loading your registration…</div>
+<div id="view" hidden>
+<div class="mytop"><h2 id="who"></h2><span class="pill" id="st"></span></div>
+<p class="cancelled-note" id="cnote" hidden>You've cancelled this registration. Changed your mind? Use the button below to come after all.</p>
+<div id="formHost"></div>
+<div class="mylink"><h3>Your personal link</h3><p>Bookmark this page or keep the link somewhere handy so you can come back. Please don't share it.</p>
+<input id="ml" readonly aria-label="Your personal link"><div class="formbtns"><button class="alt" id="cp" type="button">Copy my link</button></div></div>
+<div class="cancelbox"><button class="alt" id="cancel" type="button"></button><p class="err" id="cerr" hidden></p></div>
+</div>
+</div>
+<p class="foot"><a href="./">Back to the retreat page</a></p>
+<p class="foot">Questions? Talk to Andrew or Paul at Creekside Church.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="form.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const ST={registered:'Registered',confirmed:'Confirmed',waitlist:'Waitlist',cancelled:'Cancelled'};
+const token=(location.hash.slice(1)||RForm.remembered()||'').trim();
+const okToken=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token);
+const f=RForm.mount($('formHost'),{submitLabel:'Save changes'});
+const err=f.querySelector('#err'),go=f.querySelector('#go');
+const msg=document.createElement('p');msg.className='msg';msg.hidden=true;go.parentNode.after(msg);
+let cur=null;
+function showState(t){$('state').textContent=t;$('state').hidden=false;$('view').hidden=true}
+function paint(){
+  $('who').textContent=cur.first_name+' '+cur.last_name;
+  $('st').textContent=ST[cur.status]||cur.status;$('st').className='pill '+cur.status;
+  const c=cur.status==='cancelled';$('cnote').hidden=!c;
+  $('cancel').textContent=c?"I can come after all":"I can no longer come";
+  $('cancel').dataset.sure='';
+}
+async function load(){
+  if(!okToken)return showState("We couldn't find a registration for this link. Check that you copied the whole link, or ask Andrew or Paul to send it to you again.");
+  const {data,error}=await sb.rpc('retreat_get_mine',{token});
+  if(error)return showState('Sorry, something went wrong loading your registration. Please try again in a minute.');
+  if(!data||!data.length){RForm.forget();return showState("We couldn't find a registration for this link. It may have been removed. Ask Andrew or Paul if you need help.")}
+  cur=data[0];RForm.remember(token);
+  if(location.hash.slice(1)!==token)history.replaceState(null,'','#'+token);
+  RForm.fill(f,cur);$('ml').value=RForm.myLink(token);
+  $('state').hidden=true;$('view').hidden=false;paint();
+}
+const showErr=(m,field)=>{err.textContent=m;err.hidden=false;if(field)f.elements[field].focus()};
+f.addEventListener('input',()=>{msg.hidden=true});
+f.addEventListener('submit',async e=>{
+  e.preventDefault();err.hidden=true;msg.hidden=true;
+  const c=RForm.collect(f);if(c.error)return showErr(c.error,c.field);
+  go.disabled=true;go.textContent='Saving…';
+  const {data,error}=await sb.rpc('retreat_update_mine',{token,d:c.row});
+  go.disabled=false;go.textContent='Save changes';
+  if(error||!data)return showErr('Sorry, your changes could not be saved. Please check your details and try again.');
+  const fresh=await sb.rpc('retreat_get_mine',{token});
+  if(fresh.data&&fresh.data[0]){cur=fresh.data[0];RForm.fill(f,cur);paint()}
+  msg.textContent='Saved. Thanks for keeping your details up to date.';msg.hidden=false;
+});
+$('ml').addEventListener('focus',e=>e.target.select());
+$('cp').onclick=e=>RForm.copy($('ml').value,e.currentTarget,'Copy my link');
+$('cancel').onclick=async e=>{
+  const b=e.currentTarget,toCancel=cur.status!=='cancelled';$('cerr').hidden=true;
+  if(toCancel&&b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to cancel my registration';return}
+  b.disabled=true;
+  const {data,error}=await sb.rpc('retreat_set_mine_cancelled',{token,cancelled:toCancel});
+  b.disabled=false;
+  if(error||!data){$('cerr').textContent='Sorry, that did not go through. Please try again.';$('cerr').hidden=false;return}
+  cur.status=toCancel?'cancelled':'registered';paint();window.scrollTo({top:0,behavior:'smooth'});
+};
+window.addEventListener('hashchange',()=>location.reload());
+load();
+}
+</script>
+</body></html>
