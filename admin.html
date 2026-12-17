@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
 .wrap.wide{max-width:1180px}
+.linkbtn{background:none;border:0;padding:0;margin:14px 0 0;color:var(--pine2);font-weight:600;text-decoration:underline;cursor:pointer;font-size:15px;min-height:0;box-shadow:none}
 .top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
 .top h2{font-size:30px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
@@ -82,6 +83,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <div style="height:16px"></div>
 <button type="submit" id="lb">Sign in</button>
 <p class="err" id="lerr" role="alert" hidden></p>
+<p class="msg" id="lmsg" role="status" hidden></p>
+<button type="button" class="linkbtn" id="forgot">Forgot password?</button>
 </form>
 </div>
 
@@ -99,7 +102,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </main>
 
 <dialog id="dlg"><div class="dl" id="dlBody"></div></dialog>
-<dialog id="pwd"><form class="dl" id="pf" novalidate><h3>Change your password</h3>
+<dialog id="pwd"><form class="dl" id="pf" novalidate><h3 id="pt">Change your password</h3>
 <label for="np">New password (at least 8 characters)</label><input id="np" type="password" autocomplete="new-password" minlength="8">
 <p class="err" id="perr" hidden></p><p class="msg" id="pmsg" hidden></p>
 <div class="row"><button type="button" class="alt" id="pc">Close</button><button type="submit">Save password</button></div></form></dialog>
@@ -112,11 +115,17 @@ const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ST={registered:'Registered',confirmed:'Confirmed',waitlist:'Waitlist',cancelled:'Cancelled'};
 let rows=[],me=null,shown=[];
+const H=new URLSearchParams(location.hash.slice(1));
+let recovering=H.get('type')==='recovery';
+const linkErr=H.get('error_description');
+const showPw=reset=>{$('perr').hidden=$('pmsg').hidden=true;$('np').value='';$('pt').textContent=reset?'Choose a new password':'Change your password';if(!$('pwd').open)$('pwd').showModal();$('np').focus()};
+sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){recovering=true;if(me)showPw(true)}});
 const fmt=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
 
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
-  if(session){me=session.user;await enter()}else{$('login').hidden=false;$('app').hidden=true}
+  if(session){me=session.user;await enter();if(recovering)showPw(true)}else{$('login').hidden=false;$('app').hidden=true}
+  if(!session&&linkErr){history.replaceState(null,'',location.pathname);$('lerr').textContent='That reset link has expired or was already used. Click "Forgot password?" to get a new one.';$('lerr').hidden=false}
 }
 async function enter(){
   const {data:ok,error}=await sb.rpc('retreat_is_admin');
@@ -189,6 +198,16 @@ $('lf').addEventListener('submit',async e=>{
   if(error){$('lerr').textContent='That email and password didn\'t match. Please try again.';$('lerr').hidden=false;return}
   me=data.user;await enter();
 });
+$('forgot').onclick=async()=>{
+  $('lerr').hidden=$('lmsg').hidden=true;
+  const email=$('le').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email)){$('lerr').textContent='Type your email above first, then click "Forgot password?" again.';$('lerr').hidden=false;$('le').focus();return}
+  const b=$('forgot');b.disabled=true;
+  const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+  b.disabled=false;
+  if(error){$('lerr').textContent=/rate|seconds|many/i.test(error.message)?'A reset email was sent recently. Please wait a few minutes and try again.':error.message;$('lerr').hidden=false;return}
+  $('lmsg').textContent='Check your email for a link to reset your password. It can take a minute or two, and may land in spam.';$('lmsg').hidden=false;
+};
 $('copyLink').onclick=async e=>{
   const link=new URL('./',location.href).href,b=e.currentTarget;
   try{await navigator.clipboard.writeText(link)}catch(_){const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
@@ -202,14 +221,14 @@ $('copyEmails').onclick=async e=>{
   b.textContent='Copied '+emails.length+(emails.length===1?' email!':' emails!');setTimeout(render,2000);
 };
 $('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
-$('pwBtn').onclick=()=>{$('perr').hidden=$('pmsg').hidden=true;$('np').value='';$('pwd').showModal()};
+$('pwBtn').onclick=()=>showPw(false);
 $('pc').onclick=()=>$('pwd').close();
 $('pf').addEventListener('submit',async e=>{
   e.preventDefault();$('perr').hidden=$('pmsg').hidden=true;
   const p=$('np').value;if(p.length<8){$('perr').textContent='Please use at least 8 characters.';$('perr').hidden=false;return}
   const {error}=await sb.auth.updateUser({password:p});
   if(error){$('perr').textContent=error.message;$('perr').hidden=false;return}
-  $('pmsg').textContent='Saved. Use this password next time you sign in.';$('pmsg').hidden=false;
+  $('pmsg').textContent='Saved. Use this password next time you sign in.';$('pmsg').hidden=false;recovering=false;
 });
 $('csv').onclick=()=>{
   const cols=[['first_name','First name'],['last_name','Last name'],['email','Email'],['phone','Phone'],['status','Status'],['attendance','Weekend'],['attendance_note','Arrive/leave'],['first_time','First time'],['roommate','Room with'],['dietary','Dietary'],['medical','Medical'],['emergency_name','Emergency contact'],['emergency_relation','Relationship'],['emergency_phone','Emergency phone'],['comments','Comments'],['admin_notes','Organizer notes'],['created_at','Signed up']];
